@@ -58,7 +58,6 @@ $job = $files | ForEach-Object -ThrottleLimit $Parallelism -AsJob -Parallel {
     ffmpeg.exe -hide_banner -loglevel error `
         -y -i $f.FullName `
         -frames:v 1 -c:v libaom-av1 -crf 28 -still-picture 1 `
-        -cpu-used 4 -tiles 4x1 -row-mt 1 `
         $out_path
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out_path)) {
         Write-Warning "$($f.Name): Failed to convert"
